@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-postgres: #6366f1;
+    --color-mongo: #10b981;
+}
+
+/* Custom CSS utilities for premium styling */
+.glass-panel {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.postgres-glow {
+    box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.2);
+}
+
+.mongo-glow {
+    box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.postgres-glow-active {
+    box-shadow: 0 0 25px 2px rgba(99, 102, 241, 0.35);
+    border-color: rgba(99, 102, 241, 0.7);
+}
+
+.mongo-glow-active {
+    box-shadow: 0 0 25px 2px rgba(16, 185, 129, 0.35);
+    border-color: rgba(16, 185, 129, 0.7);
+}
+
+.text-gradient-postgres {
+    background: linear-gradient(135deg, #c7d2fe 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-mongo {
+    background: linear-gradient(135deg, #a7f3d0 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar for sleek dark layout */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.8);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Keyframes for glowing animations */
+@keyframes pulse-postgres {
+    0%, 100% { box-shadow: 0 0 15px -3px rgba(99, 102, 241, 0.15); border-color: rgba(99, 102, 241, 0.2); }
+    50% { box-shadow: 0 0 25px 2px rgba(99, 102, 241, 0.4); border-color: rgba(99, 102, 241, 0.6); }
+}
+
+@keyframes pulse-mongo {
+    0%, 100% { box-shadow: 0 0 15px -3px rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.2); }
+    50% { box-shadow: 0 0 25px 2px rgba(16, 185, 129, 0.4); border-color: rgba(16, 185, 129, 0.6); }
+}
+
+.animate-pulse-postgres {
+    animation: pulse-postgres 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-pulse-mongo {
+    animation: pulse-mongo 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
